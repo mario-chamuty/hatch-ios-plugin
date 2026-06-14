@@ -1,0 +1,63 @@
+[package]
+name = "hatch-ios"
+version = "0.1.0"
+edition = "2021"
+authors = ["Version Two s.r.o. <info@versiontwo.sk>", "Mario Chamuty"]
+description = "Mac-free iOS build/sign/publish plugin for the hatch CLI"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/mario-chamuty/hatch"
+repository = "https://github.com/mario-chamuty/hatch-ios"
+
+[[bin]]
+name = "hatch-ios"
+path = "src/main.rs"
+
+[dependencies]
+# Shared plugin contract (manifest, config paths, FVM detection)
+hatch-plugin-api = { path = "../sk.flutter.hatch/crates/hatch-plugin-api" }
+
+# CLI
+clap = { version = "4.4", features = ["derive", "color", "suggestions"] }
+
+# Async + HTTP (App Store Connect API, artifact downloads)
+tokio = { version = "1.0", features = ["full"] }
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# Errors + logging
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.10"
+
+# Utilities
+dirs = "5.0"
+regex = "1.10"
+once_cell = "1.19"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# App Store Connect API auth (ES256 JWT) + base64 transport
+jsonwebtoken = "9"
+base64 = "0.22"
+
+# .ipa (zip) read, binary AppStoreInfo.plist, MD5 checksums
+zip = { version = "2", default-features = false, features = ["deflate"] }
+plist = "1.7"
+md-5 = "0.10"
+
+# Native Mac-free Assets.car: PNG decode + Apple-reference LZFSE
+image = { version = "0.24", default-features = false, features = ["png"] }
+lzfse = "0.2"
+
+[dev-dependencies]
+tempfile = "3.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
