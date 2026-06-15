@@ -13,8 +13,10 @@ name = "hatch-ios"
 path = "src/main.rs"
 
 [dependencies]
-# Shared plugin contract (manifest, config paths, FVM detection)
-hatch-plugin-api = { path = "../sk.flutter.hatch/crates/hatch-plugin-api" }
+# Shared plugin contract (manifest, config paths, FVM detection).
+# Pinned to a core commit so CI and standalone clones build without the core
+# repo checked out as a sibling. Bump the rev when the contract changes.
+hatch-plugin-api = { git = "https://github.com/mario-chamuty/hatch", rev = "ba35f69e5ce2ec90367aaca7535a4872e1ce4a79" }
 
 # CLI
 clap = { version = "4.4", features = ["derive", "color", "suggestions"] }
